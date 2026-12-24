@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Palette - Premium Forest & Lime */
+  --color-primary: #073B35;
+  --color-primary-dark: #062E29;
+  --color-secondary: #0D7565;
+  --color-accent: #A5E849;
+  --color-accent-hover: #96DC37;
+  --color-background: #F6F8F3;
+  --color-surface: #E4F0E9;
+  --color-text: #243631;
+  --color-white: #FFFFFF;
+  --color-muted: #71817A;
+  --color-border: #DCE6DE;
+  --color-footer: #062E29;
+
+  /* Radius Scale */
+  --radius-sm: 8px;
+  --radius-btn: 12px;
+  --radius-card: 20px;
+  --radius-image: 26px;
+
+  /* Subtle Architectural Shadows */
+  --shadow-card: 0 10px 30px -12px rgba(7, 59, 53, 0.08), 0 4px 12px -6px rgba(7, 59, 53, 0.04);
+  --shadow-elevated: 0 20px 50px -18px rgba(7, 59, 53, 0.14), 0 8px 20px -10px rgba(7, 59, 53, 0.06);
+}
+
+@theme inline {
+  --color-forest: var(--color-primary);
+  --color-forest-dark: var(--color-primary-dark);
+  --color-emerald: var(--color-secondary);
+  --color-lime-brand: var(--color-accent);
+  --color-lime-brand-hover: var(--color-accent-hover);
+  --color-natural: var(--color-background);
+  --color-mint: var(--color-surface);
+  --color-charcoal: var(--color-text);
+  --color-muted-green: var(--color-muted);
+  --color-sage-border: var(--color-border);
+  --color-footer-bg: var(--color-footer);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-poppins: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Architectural Grid Pattern for subtle brand accents */
+.arch-net-pattern {
+  background-image:
+    linear-gradient(to right, rgba(165, 232, 73, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(165, 232, 73, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.arch-vertical-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(165, 232, 73, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 20px 100%;
+}
+
+/* iOS Safe Area Helper */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars cleanly on horizontal swipe strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
