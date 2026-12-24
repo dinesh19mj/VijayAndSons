@@ -6,6 +6,8 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  GalleryHorizontalEnd,
+  LayoutGrid,
   MessageCircle,
   Phone,
   Search,
@@ -234,7 +236,17 @@ export function MobileHomeView() {
   const [heroIdx, setHeroIdx] = useState(0);
   const [slideDir, setSlideDir] = useState(1);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [viewModes, setViewModes] = useState<Record<string, "scroll" | "list">>(
+    {}
+  );
   const hasPhone = Boolean(businessConfig.contact.phone);
+
+  const getViewMode = (groupId: string): "scroll" | "list" =>
+    viewModes[groupId] ?? "scroll";
+
+  const setGroupViewMode = (groupId: string, mode: "scroll" | "list") => {
+    setViewModes((prev) => ({ ...prev, [groupId]: mode }));
+  };
 
   const activeHero = heroCards[heroIdx];
 
@@ -406,83 +418,133 @@ export function MobileHomeView() {
               </button>
             </div>
           ) : (
-            filteredGroups.map((group) => (
-              <section key={group.id} className="space-y-3">
-                {/* Clean Category Heading */}
-                <h3 className="font-heading text-[16px] font-extrabold text-[#073B35]">
-                  {group.title}
-                </h3>
+            filteredGroups.map((group) => {
+              const mode = getViewMode(group.id);
+              return (
+                <section key={group.id} className="space-y-3">
+                  {/* Category Heading + Scroll/List View Switcher on Same Line */}
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-[16px] font-extrabold text-[#073B35]">
+                      {group.title}
+                    </h3>
 
-                {/* 2-Column Compact Service Cards */}
-                <div className="grid grid-cols-2 gap-3">
-                  {group.items.map((item) => (
-                    <article
-                      key={item.title}
-                      className="flex flex-col overflow-hidden rounded-[16px] border border-[#DCE6DE] bg-white shadow-[0_6px_18px_-10px_rgba(7,59,53,0.14)]"
+                    <div
+                      role="group"
+                      aria-label={`${group.title} view mode`}
+                      className="inline-flex items-center gap-0.5 rounded-[10px] border border-[#DCE6DE] bg-white p-0.5 shadow-2xs"
                     >
-                      <div className="relative aspect-[16/11] w-full bg-[#E4F0E9]">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          sizes="180px"
-                          className="object-cover"
+                      <button
+                        type="button"
+                        onClick={() => setGroupViewMode(group.id, "scroll")}
+                        aria-label={`Scrollable cards view for ${group.title}`}
+                        aria-pressed={mode === "scroll"}
+                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] transition-colors cursor-pointer ${
+                          mode === "scroll"
+                            ? "bg-[#073B35] text-[#A5E849]"
+                            : "text-[#71817A] hover:text-[#073B35]"
+                        }`}
+                      >
+                        <GalleryHorizontalEnd
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
                         />
-                      </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setGroupViewMode(group.id, "list")}
+                        aria-label={`List view for ${group.title}`}
+                        aria-pressed={mode === "list"}
+                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] transition-colors cursor-pointer ${
+                          mode === "list"
+                            ? "bg-[#073B35] text-[#A5E849]"
+                            : "text-[#71817A] hover:text-[#073B35]"
+                        }`}
+                      >
+                        <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
 
-                      <div className="flex flex-1 flex-col p-2.5">
-                        <h4 className="font-heading text-[12.5px] font-bold leading-snug text-[#073B35]">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1 flex-1 line-clamp-2 text-[10.5px] leading-relaxed text-[#71817A]">
-                          {item.description}
-                        </p>
+                  <div
+                    className={
+                      mode === "scroll"
+                        ? "no-scrollbar -mr-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pr-4 pb-1"
+                        : "grid grid-cols-2 gap-3"
+                    }
+                  >
+                    {group.items.map((item) => (
+                      <article
+                        key={item.title}
+                        className={`flex flex-col overflow-hidden rounded-[16px] border border-[#DCE6DE] bg-white shadow-[0_6px_18px_-10px_rgba(7,59,53,0.14)] ${
+                          mode === "scroll"
+                            ? "w-[calc(50%-6px)] shrink-0 snap-start"
+                            : ""
+                        }`}
+                      >
+                        <div className="relative aspect-[16/11] w-full bg-[#E4F0E9]">
+                          <Image
+                            src={item.image}
+                            alt={item.title}
+                            fill
+                            sizes="180px"
+                            className="object-cover"
+                          />
+                        </div>
 
-                        <div className="mt-2.5 flex items-center gap-1.5">
-                          {hasPhone ? (
+                        <div className="flex flex-1 flex-col p-2.5">
+                          <h4 className="font-heading text-[12.5px] font-bold leading-snug text-[#073B35]">
+                            {item.title}
+                          </h4>
+                          <p className="mt-1 flex-1 line-clamp-2 text-[10.5px] leading-relaxed text-[#71817A]">
+                            {item.description}
+                          </p>
+
+                          <div className="mt-2.5 flex items-center gap-1.5">
+                            {hasPhone ? (
+                              <a
+                                href={getPhoneHref()}
+                                className="inline-flex min-h-[34px] flex-1 items-center justify-center gap-1 rounded-[9px] bg-[#073B35] px-2 py-1 font-heading text-[11px] font-semibold text-white"
+                              >
+                                <Phone
+                                  className="h-3 w-3 text-[#A5E849]"
+                                  aria-hidden="true"
+                                />
+                                <span>Call</span>
+                              </a>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openQuoteModal(group.serviceOption)
+                                }
+                                className="inline-flex min-h-[34px] flex-1 items-center justify-center gap-1 rounded-[9px] bg-[#073B35] px-2 py-1 font-heading text-[11px] font-semibold text-white cursor-pointer"
+                              >
+                                <span>Enquire</span>
+                              </button>
+                            )}
+
                             <a
-                              href={getPhoneHref()}
-                              className="inline-flex min-h-[34px] flex-1 items-center justify-center gap-1 rounded-[9px] bg-[#073B35] px-2 py-1 font-heading text-[11px] font-semibold text-white"
+                              href={getWhatsAppUrl(
+                                `Hello Vijay and Sons, I am interested in ${item.title}. Please share more details.`
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`WhatsApp enquiry for ${item.title}`}
+                              className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] border border-[#DCE6DE] bg-[#F6F8F3] text-[#0D7565]"
                             >
-                              <Phone
-                                className="h-3 w-3 text-[#A5E849]"
+                              <MessageCircle
+                                className="h-3.5 w-3.5"
                                 aria-hidden="true"
                               />
-                              <span>Call</span>
                             </a>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                openQuoteModal(group.serviceOption)
-                              }
-                              className="inline-flex min-h-[34px] flex-1 items-center justify-center gap-1 rounded-[9px] bg-[#073B35] px-2 py-1 font-heading text-[11px] font-semibold text-white cursor-pointer"
-                            >
-                              <span>Enquire</span>
-                            </button>
-                          )}
-
-                          <a
-                            href={getWhatsAppUrl(
-                              `Hello Vijay and Sons, I am interested in ${item.title}. Please share more details.`
-                            )}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`WhatsApp enquiry for ${item.title}`}
-                            className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] border border-[#DCE6DE] bg-[#F6F8F3] text-[#0D7565]"
-                          >
-                            <MessageCircle
-                              className="h-3.5 w-3.5"
-                              aria-hidden="true"
-                            />
-                          </a>
+                          </div>
                         </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            ))
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })
           )}
         </div>
 
