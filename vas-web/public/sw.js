@@ -1,4 +1,4 @@
-const CACHE_VERSION = "vas-pwa-v2";
+const CACHE_VERSION = "vas-pwa-v3";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
@@ -73,7 +73,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Image caching with sensible entry limit
+  // Image caching: Stale-while-revalidate with entry limit so updated images always refresh
   if (
     request.destination === "image" ||
     url.pathname.startsWith("/images/") ||
@@ -81,17 +81,19 @@ self.addEventListener("fetch", (event) => {
   ) {
     event.respondWith(
       caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(IMAGE_CACHE).then((cache) => {
-              cache.put(request, copy);
-              trimCache(IMAGE_CACHE, MAX_IMAGE_ENTRIES);
-            });
-          }
-          return response;
-        });
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches.open(IMAGE_CACHE).then((cache) => {
+                cache.put(request, copy);
+                trimCache(IMAGE_CACHE, MAX_IMAGE_ENTRIES);
+              });
+            }
+            return response;
+          })
+          .catch(() => cached);
+        return cached || networkFetch;
       })
     );
     return;

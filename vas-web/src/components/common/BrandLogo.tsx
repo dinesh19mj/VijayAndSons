@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import logoLight from "../../../public/images/logo.png";
+import logoDark from "../../../public/images/logo-dark.png";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
@@ -20,7 +22,7 @@ export function BrandLogo({ variant = "light", className }: BrandLogoProps) {
       )}
     >
       <Image
-        src={isOnDarkBg ? "/images/logo-dark.png" : "/images/logo.png"}
+        src={isOnDarkBg ? logoDark : logoLight}
         alt="Vijay & Sons"
         width={320}
         height={160}
