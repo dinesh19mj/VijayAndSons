@@ -367,30 +367,44 @@ export function MobileHomeView() {
           )}
         </div>
 
-        {/* 3. Four Crisp White Arch-Framed 3D Pastel Category Tiles */}
-        <div className="grid grid-cols-4 gap-2.5">
-          {archCategories.map((cat) => (
-            <Link
-              key={cat.href}
-              href={cat.href}
-              className="group flex flex-col items-center text-center"
-            >
-              <div className="relative aspect-[1/1.04] w-full overflow-hidden rounded-t-full rounded-b-[6px] bg-white p-[4px] shadow-[0_6px_18px_-6px_rgba(7,59,53,0.18)] ring-1 ring-black/[0.04] transition-transform duration-200 active:scale-95">
-                <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-[3px]">
-                  <Image
-                    src={cat.image}
-                    alt={cat.label}
-                    fill
-                    sizes="96px"
-                    className="object-cover object-center"
-                  />
+        {/* 3. Four Borderless House-Shaped 3D Pastel Category Tiles */}
+        <div className="relative">
+          {/* Shared SVG House Silhouette ClipPath (Overhanging Eaves + Chimney + Rounded Base) */}
+          <svg width="0" height="0" className="absolute" aria-hidden="true">
+            <defs>
+              <clipPath id="vas-house-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.50,0.03 L 0.98,0.34 Q 1.00,0.36 0.98,0.38 L 0.89,0.38 L 0.89,0.92 Q 0.89,1.00 0.81,1.00 L 0.19,1.00 Q 0.11,1.00 0.11,0.92 L 0.11,0.38 L 0.02,0.38 Q 0.00,0.36 0.02,0.34 L 0.19,0.23 L 0.19,0.11 Q 0.19,0.09 0.21,0.09 L 0.27,0.09 Q 0.29,0.09 0.29,0.11 L 0.29,0.17 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <div className="grid grid-cols-4 gap-2">
+            {archCategories.map((cat) => (
+              <Link
+                key={cat.href}
+                href={cat.href}
+                className="group flex flex-col items-center text-center"
+              >
+                <div className="w-[90%] max-w-[75px] drop-shadow-[0_5px_10px_rgba(7,59,53,0.16)] transition-transform duration-200 active:scale-95">
+                  <div
+                    className="relative aspect-[1/1.05] w-full overflow-hidden bg-[#F6F8F3]"
+                    style={{ clipPath: "url(#vas-house-clip)" }}
+                  >
+                    <Image
+                      src={cat.image}
+                      alt={cat.label}
+                      fill
+                      sizes="76px"
+                      className="object-cover object-center"
+                    />
+                  </div>
                 </div>
-              </div>
-              <span className="mt-2 font-heading text-[11.5px] font-bold leading-[1.2] text-[#073B35]">
-                {cat.label}
-              </span>
-            </Link>
-          ))}
+                <span className="mt-1.5 font-heading text-[11px] font-bold leading-[1.2] text-[#073B35]">
+                  {cat.label}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* 4. Categorized Services Showcase (All Services in Priority Order) */}
@@ -438,11 +452,10 @@ export function MobileHomeView() {
                         onClick={() => setGroupViewMode(group.id, "scroll")}
                         aria-label={`Scrollable cards view for ${group.title}`}
                         aria-pressed={mode === "scroll"}
-                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] transition-colors cursor-pointer ${
-                          mode === "scroll"
-                            ? "bg-[#073B35] text-[#A5E849]"
-                            : "text-[#71817A] hover:text-[#073B35]"
-                        }`}
+                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] transition-colors cursor-pointer ${mode === "scroll"
+                          ? "bg-[#073B35] text-[#A5E849]"
+                          : "text-[#71817A] hover:text-[#073B35]"
+                          }`}
                       >
                         <GalleryHorizontalEnd
                           className="h-3.5 w-3.5"
@@ -454,11 +467,10 @@ export function MobileHomeView() {
                         onClick={() => setGroupViewMode(group.id, "list")}
                         aria-label={`List view for ${group.title}`}
                         aria-pressed={mode === "list"}
-                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] transition-colors cursor-pointer ${
-                          mode === "list"
-                            ? "bg-[#073B35] text-[#A5E849]"
-                            : "text-[#71817A] hover:text-[#073B35]"
-                        }`}
+                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] transition-colors cursor-pointer ${mode === "list"
+                          ? "bg-[#073B35] text-[#A5E849]"
+                          : "text-[#71817A] hover:text-[#073B35]"
+                          }`}
                       >
                         <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -475,11 +487,10 @@ export function MobileHomeView() {
                     {group.items.map((item) => (
                       <article
                         key={item.title}
-                        className={`flex flex-col overflow-hidden rounded-[16px] border border-[#DCE6DE] bg-white shadow-[0_6px_18px_-10px_rgba(7,59,53,0.14)] ${
-                          mode === "scroll"
-                            ? "w-[calc(50%-6px)] shrink-0 snap-start"
-                            : ""
-                        }`}
+                        className={`flex flex-col overflow-hidden rounded-[16px] border border-[#DCE6DE] bg-white shadow-[0_6px_18px_-10px_rgba(7,59,53,0.14)] ${mode === "scroll"
+                          ? "w-[calc(50%-6px)] shrink-0 snap-start"
+                          : ""
+                          }`}
                       >
                         <div className="relative aspect-[16/11] w-full bg-[#E4F0E9]">
                           <Image
