@@ -1,4 +1,4 @@
-const CACHE_VERSION = "vas-pwa-v3";
+const CACHE_VERSION = "vas-pwa-v4";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
@@ -7,9 +7,9 @@ const MAX_IMAGE_ENTRIES = 40;
 const APP_SHELL_ASSETS = [
   "/",
   "/offline",
-  "/manifest.json",
-  "/icons/icon-192x192.png",
-  "/icons/icon-512x512.png",
+  "/manifest.json?v=4",
+  "/icons/icon-192x192.png?v=4",
+  "/icons/icon-512x512.png?v=4",
 ];
 
 self.addEventListener("install", (event) => {
